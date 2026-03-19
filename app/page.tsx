@@ -1,65 +1,74 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="bg-white min-h-screen p-8 text-gray-900">
+      <main className="max-w-3xl mx-auto space-y-12">
+        <header className="border-b pb-6">
+          <h1 className="text-3xl font-bold text-gray-900">フロントエンドデザインパターン 勉強会</h1>
+          <p className="mt-2 text-gray-600">責務とステートの定義・ロジックとビューの分離 ハンズオン</p>
+        </header>
+        
+        <section className="space-y-6">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-blue-600 font-bold">1</span>
+            <h2 className="text-2xl font-semibold text-gray-800">ステップのある入力フォームの実装</h2>
+          </div>
+          <p className="text-sm text-gray-600 pl-11">
+            フォームの入力状態（ステート）をどこで管理するかの変遷を見ていきます。
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          <ul className="pl-11 space-y-4">
+            <li>
+              <Link 
+                href="/patterns/form-bad" 
+                className="block p-4 border rounded-lg hover:border-blue-400 hover:bg-blue-50 transition"
+              >
+                <div className="font-semibold text-blue-600">Bad: useStateのみの管理</div>
+                <div className="text-sm text-gray-500 mt-1">巨大なコンポーネントの中で管理。ブラウザリロードでデータが消えてしまう問題があります。</div>
+              </Link>
+            </li>
+            <li>
+              <Link 
+                href="/patterns/form-better" 
+                className="block p-4 border rounded-lg hover:border-blue-400 hover:bg-blue-50 transition"
+              >
+                <div className="font-semibold text-blue-600">Better: Context API / SessionStorage</div>
+                <div className="text-sm text-gray-500 mt-1">状態を外側に持ち、リロードに耐えうる（タブ内の一時保存）設計。</div>
+              </Link>
+            </li>
+            <li>
+              <Link 
+                href="/patterns/form-best" 
+                className="block p-4 border rounded-lg hover:border-blue-400 hover:bg-blue-50 transition"
+              >
+                <div className="font-semibold text-blue-600">Best: API下書き保存</div>
+                <div className="text-sm text-gray-500 mt-1">サーバーへの状態委譲。もっとも堅牢な状態管理。</div>
+              </Link>
+            </li>
+          </ul>
+        </section>
+
+        <section className="space-y-6">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-green-100 text-green-600 font-bold">2</span>
+            <h2 className="text-2xl font-semibold text-gray-800">再帰的なコンポーネント</h2>
+          </div>
+          
+          <ul className="pl-11 space-y-4">
+            <li>
+              <Link 
+                href="/patterns/recursive"
+                className="block p-4 border rounded-lg hover:border-green-400 hover:bg-green-50 transition"
+              >
+                <div className="font-semibold text-green-600">TreeNodeの自己呼び出し</div>
+                <div className="text-sm text-gray-500 mt-1">階層構造が不明瞭なデータ（ファイルツリーなど）の描画。</div>
+              </Link>
+            </li>
+          </ul>
+        </section>
       </main>
     </div>
   );
 }
+
